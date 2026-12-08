@@ -1,0 +1,17 @@
+name: mesh_collectives
+channels:
+  - conda-forge
+  - gurobi
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy=2.1
+  - matplotlib-base=3.9
+  - gxx_linux-64=13
+  - make
+  - flex
+  - bison
+  - gurobi=13
+  - pip
+  - pip:
+      - jax==0.4.35

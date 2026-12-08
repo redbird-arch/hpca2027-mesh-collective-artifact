@@ -1,0 +1,78 @@
+{
+  "experiment": "qwen3_endtoend_4x8",
+  "mesh": {
+    "rows": 4,
+    "cols": 8,
+    "link_bandwidth_GBps": 50.0,
+    "link_latency_ns": 500,
+    "failed_link": "11-12",
+    "latency_hidden": false
+  },
+  "accelerator": {
+    "name": "H100",
+    "peak_bf16_tflops": 1979.0,
+    "compute_utilization": 0.5,
+    "dtype_bytes": 2
+  },
+  "dense": {
+    "model": "configs/qwen3_32b.json",
+    "tp_degree": 32,
+    "kv_replication": 4,
+    "kv_replication_cost": "assumed_zero",
+    "methods": [
+      "bald",
+      "bald_bt",
+      "wheel",
+      "twodring",
+      "tidalmesh"
+    ],
+    "fault_policy_by_method": {
+      "tidalmesh": "drain_failed_stripe"
+    }
+  },
+  "moe": {
+    "model": "configs/qwen3_30b_a3b.json",
+    "ep_degree": 32,
+    "payload_bytes_per_assignment": 4096,
+    "methods": [
+      "bald",
+      "bald_bt",
+      "water",
+      "pairwise4",
+      "mpiring"
+    ]
+  },
+  "workload": {
+    "trace_root": "../data/qwen3_humaneval/batch_csv",
+    "sample_index": 0,
+    "prefill_batches": [
+      4,
+      16,
+      64
+    ],
+    "decode_batches": [
+      32,
+      128,
+      512
+    ],
+    "prefill_base_batch": 1,
+    "decode_base_batch": 8,
+    "native_decode_batches": [
+      8,
+      32,
+      128,
+      512
+    ]
+  },
+  "execution": {
+    "num_threads": 1,
+    "memory_limit_gb": 4.0,
+    "case_timeout_seconds": 600,
+    "backend": "meshsim",
+    "bald_acceptance": "lexicographic",
+    "bald_pieces": "1",
+    "bald_iterations": 1000,
+    "bald_seed": 123,
+    "bald_implementation": "cpp"
+  }
+}
